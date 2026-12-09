@@ -31,8 +31,9 @@ abstract class GameConfig with _$GameConfig {
     /// Side controlled by the human in [GameMode.vsCpu]. Player one moves first.
     @Default(Player.one) Player humanPlayer,
 
-    /// Turn length in seconds, `null` for no timer.
-    @Default(GameConstants.defaultTurnSeconds) int? turnSeconds,
+    /// Turn length in seconds, `0` for no timer. (Not nullable: a JSON
+    /// `null` would deserialize back to the default.)
+    @Default(GameConstants.defaultTurnSeconds) int turnSeconds,
     @Default(TimeoutBehavior.skipTurn) TimeoutBehavior timeoutBehavior,
   }) = _GameConfig;
 
@@ -45,5 +46,5 @@ abstract class GameConfig with _$GameConfig {
 
   bool isCpu(Player player) => isVsCpu && player == cpuPlayer;
 
-  bool get hasTimer => turnSeconds != null && turnSeconds! > 0;
+  bool get hasTimer => turnSeconds > 0;
 }

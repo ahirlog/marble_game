@@ -19,7 +19,9 @@ abstract class AppSettings with _$AppSettings {
   const factory AppSettings({
     @Default(AppThemeMode.system) AppThemeMode themeMode,
     @Default(MarbleSkin.ocean) MarbleSkin marbleSkin,
-    @Default(GameConstants.defaultTurnSeconds) int? turnSeconds,
+
+    /// `0` = no timer.
+    @Default(GameConstants.defaultTurnSeconds) int turnSeconds,
     @Default(TimeoutBehavior.skipTurn) TimeoutBehavior timeoutBehavior,
     @Default(true) bool soundOn,
     @Default(true) bool hapticsOn,

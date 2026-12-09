@@ -99,5 +99,5 @@ abstract class GameState with _$GameState {
 
   /// Total turn length, or null if untimed.
   Duration? get turnLength =>
-      config.hasTimer ? Duration(seconds: config.turnSeconds!) : null;
+      config.hasTimer ? Duration(seconds: config.turnSeconds) : null;
 }

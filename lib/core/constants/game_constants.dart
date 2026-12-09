@@ -6,8 +6,8 @@ abstract final class GameConstants {
   /// Marbles in a row needed to win.
   static const int winLength = 4;
 
-  /// Selectable turn timer lengths in seconds. `null` disables the timer.
-  static const List<int?> turnSecondOptions = <int?>[null, 5, 10, 15, 20];
+  /// Selectable turn timer lengths in seconds. `0` disables the timer.
+  static const List<int> turnSecondOptions = <int>[0, 5, 10, 15, 20];
 
   /// Default turn timer length in seconds.
   static const int defaultTurnSeconds = 10;

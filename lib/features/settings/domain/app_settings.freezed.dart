@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppSettings {
 
- AppThemeMode get themeMode; MarbleSkin get marbleSkin; int? get turnSeconds; TimeoutBehavior get timeoutBehavior; bool get soundOn; bool get hapticsOn; bool get reduceMotion;/// Remembered choices from the "Play vs CPU" sheet.
+ AppThemeMode get themeMode; MarbleSkin get marbleSkin;/// `0` = no timer.
+ int get turnSeconds; TimeoutBehavior get timeoutBehavior; bool get soundOn; bool get hapticsOn; bool get reduceMotion;/// Remembered choices from the "Play vs CPU" sheet.
  AiDifficulty get lastDifficulty; bool get lastPlayFirst;
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
@@ -55,7 +56,7 @@ abstract mixin class $AppSettingsCopyWith<$Res>  {
   factory $AppSettingsCopyWith(AppSettings value, $Res Function(AppSettings) _then) = _$AppSettingsCopyWithImpl;
 @useResult
 $Res call({
- AppThemeMode themeMode, MarbleSkin marbleSkin, int? turnSeconds, TimeoutBehavior timeoutBehavior, bool soundOn, bool hapticsOn, bool reduceMotion, AiDifficulty lastDifficulty, bool lastPlayFirst
+ AppThemeMode themeMode, MarbleSkin marbleSkin, int turnSeconds, TimeoutBehavior timeoutBehavior, bool soundOn, bool hapticsOn, bool reduceMotion, AiDifficulty lastDifficulty, bool lastPlayFirst
 });
 
 
@@ -72,12 +73,12 @@ class _$AppSettingsCopyWithImpl<$Res>
 
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? themeMode = null,Object? marbleSkin = null,Object? turnSeconds = freezed,Object? timeoutBehavior = null,Object? soundOn = null,Object? hapticsOn = null,Object? reduceMotion = null,Object? lastDifficulty = null,Object? lastPlayFirst = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? themeMode = null,Object? marbleSkin = null,Object? turnSeconds = null,Object? timeoutBehavior = null,Object? soundOn = null,Object? hapticsOn = null,Object? reduceMotion = null,Object? lastDifficulty = null,Object? lastPlayFirst = null,}) {
   return _then(AppSettings(
 themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
 as AppThemeMode,marbleSkin: null == marbleSkin ? _self.marbleSkin : marbleSkin // ignore: cast_nullable_to_non_nullable
-as MarbleSkin,turnSeconds: freezed == turnSeconds ? _self.turnSeconds : turnSeconds // ignore: cast_nullable_to_non_nullable
-as int?,timeoutBehavior: null == timeoutBehavior ? _self.timeoutBehavior : timeoutBehavior // ignore: cast_nullable_to_non_nullable
+as MarbleSkin,turnSeconds: null == turnSeconds ? _self.turnSeconds : turnSeconds // ignore: cast_nullable_to_non_nullable
+as int,timeoutBehavior: null == timeoutBehavior ? _self.timeoutBehavior : timeoutBehavior // ignore: cast_nullable_to_non_nullable
 as TimeoutBehavior,soundOn: null == soundOn ? _self.soundOn : soundOn // ignore: cast_nullable_to_non_nullable
 as bool,hapticsOn: null == hapticsOn ? _self.hapticsOn : hapticsOn // ignore: cast_nullable_to_non_nullable
 as bool,reduceMotion: null == reduceMotion ? _self.reduceMotion : reduceMotion // ignore: cast_nullable_to_non_nullable
@@ -168,7 +169,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AppThemeMode themeMode,  MarbleSkin marbleSkin,  int? turnSeconds,  TimeoutBehavior timeoutBehavior,  bool soundOn,  bool hapticsOn,  bool reduceMotion,  AiDifficulty lastDifficulty,  bool lastPlayFirst)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AppThemeMode themeMode,  MarbleSkin marbleSkin,  int turnSeconds,  TimeoutBehavior timeoutBehavior,  bool soundOn,  bool hapticsOn,  bool reduceMotion,  AiDifficulty lastDifficulty,  bool lastPlayFirst)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppSettings() when $default != null:
 return $default(_that.themeMode,_that.marbleSkin,_that.turnSeconds,_that.timeoutBehavior,_that.soundOn,_that.hapticsOn,_that.reduceMotion,_that.lastDifficulty,_that.lastPlayFirst);case _:
@@ -189,7 +190,7 @@ return $default(_that.themeMode,_that.marbleSkin,_that.turnSeconds,_that.timeout
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AppThemeMode themeMode,  MarbleSkin marbleSkin,  int? turnSeconds,  TimeoutBehavior timeoutBehavior,  bool soundOn,  bool hapticsOn,  bool reduceMotion,  AiDifficulty lastDifficulty,  bool lastPlayFirst)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AppThemeMode themeMode,  MarbleSkin marbleSkin,  int turnSeconds,  TimeoutBehavior timeoutBehavior,  bool soundOn,  bool hapticsOn,  bool reduceMotion,  AiDifficulty lastDifficulty,  bool lastPlayFirst)  $default,) {final _that = this;
 switch (_that) {
 case _AppSettings():
 return $default(_that.themeMode,_that.marbleSkin,_that.turnSeconds,_that.timeoutBehavior,_that.soundOn,_that.hapticsOn,_that.reduceMotion,_that.lastDifficulty,_that.lastPlayFirst);case _:
@@ -209,7 +210,7 @@ return $default(_that.themeMode,_that.marbleSkin,_that.turnSeconds,_that.timeout
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AppThemeMode themeMode,  MarbleSkin marbleSkin,  int? turnSeconds,  TimeoutBehavior timeoutBehavior,  bool soundOn,  bool hapticsOn,  bool reduceMotion,  AiDifficulty lastDifficulty,  bool lastPlayFirst)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AppThemeMode themeMode,  MarbleSkin marbleSkin,  int turnSeconds,  TimeoutBehavior timeoutBehavior,  bool soundOn,  bool hapticsOn,  bool reduceMotion,  AiDifficulty lastDifficulty,  bool lastPlayFirst)?  $default,) {final _that = this;
 switch (_that) {
 case _AppSettings() when $default != null:
 return $default(_that.themeMode,_that.marbleSkin,_that.turnSeconds,_that.timeoutBehavior,_that.soundOn,_that.hapticsOn,_that.reduceMotion,_that.lastDifficulty,_that.lastPlayFirst);case _:
@@ -229,7 +230,8 @@ class _AppSettings extends AppSettings {
 
 @override@JsonKey() final  AppThemeMode themeMode;
 @override@JsonKey() final  MarbleSkin marbleSkin;
-@override@JsonKey() final  int? turnSeconds;
+/// `0` = no timer.
+@override@JsonKey() final  int turnSeconds;
 @override@JsonKey() final  TimeoutBehavior timeoutBehavior;
 @override@JsonKey() final  bool soundOn;
 @override@JsonKey() final  bool hapticsOn;
@@ -273,7 +275,7 @@ abstract mixin class _$AppSettingsCopyWith<$Res> implements $AppSettingsCopyWith
   factory _$AppSettingsCopyWith(_AppSettings value, $Res Function(_AppSettings) _then) = __$AppSettingsCopyWithImpl;
 @override @useResult
 $Res call({
- AppThemeMode themeMode, MarbleSkin marbleSkin, int? turnSeconds, TimeoutBehavior timeoutBehavior, bool soundOn, bool hapticsOn, bool reduceMotion, AiDifficulty lastDifficulty, bool lastPlayFirst
+ AppThemeMode themeMode, MarbleSkin marbleSkin, int turnSeconds, TimeoutBehavior timeoutBehavior, bool soundOn, bool hapticsOn, bool reduceMotion, AiDifficulty lastDifficulty, bool lastPlayFirst
 });
 
 
@@ -290,12 +292,12 @@ class __$AppSettingsCopyWithImpl<$Res>
 
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? themeMode = null,Object? marbleSkin = null,Object? turnSeconds = freezed,Object? timeoutBehavior = null,Object? soundOn = null,Object? hapticsOn = null,Object? reduceMotion = null,Object? lastDifficulty = null,Object? lastPlayFirst = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? themeMode = null,Object? marbleSkin = null,Object? turnSeconds = null,Object? timeoutBehavior = null,Object? soundOn = null,Object? hapticsOn = null,Object? reduceMotion = null,Object? lastDifficulty = null,Object? lastPlayFirst = null,}) {
   return _then(_AppSettings(
 themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
 as AppThemeMode,marbleSkin: null == marbleSkin ? _self.marbleSkin : marbleSkin // ignore: cast_nullable_to_non_nullable
-as MarbleSkin,turnSeconds: freezed == turnSeconds ? _self.turnSeconds : turnSeconds // ignore: cast_nullable_to_non_nullable
-as int?,timeoutBehavior: null == timeoutBehavior ? _self.timeoutBehavior : timeoutBehavior // ignore: cast_nullable_to_non_nullable
+as MarbleSkin,turnSeconds: null == turnSeconds ? _self.turnSeconds : turnSeconds // ignore: cast_nullable_to_non_nullable
+as int,timeoutBehavior: null == timeoutBehavior ? _self.timeoutBehavior : timeoutBehavior // ignore: cast_nullable_to_non_nullable
 as TimeoutBehavior,soundOn: null == soundOn ? _self.soundOn : soundOn // ignore: cast_nullable_to_non_nullable
 as bool,hapticsOn: null == hapticsOn ? _self.hapticsOn : hapticsOn // ignore: cast_nullable_to_non_nullable
 as bool,reduceMotion: null == reduceMotion ? _self.reduceMotion : reduceMotion // ignore: cast_nullable_to_non_nullable

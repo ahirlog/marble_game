@@ -175,11 +175,11 @@ void main() {
     });
   });
 
-  test('no timer when turnSeconds is null', () {
+  test('no timer when turnSeconds is 0', () {
     fakeAsync((async) {
       final h = Harness(
         async,
-        launch: const GameLaunch(config: GameConfig(turnSeconds: null)),
+        launch: const GameLaunch(config: GameConfig(turnSeconds: 0)),
       );
       expect(h.state.turnDeadline, isNull);
       async.elapse(const Duration(minutes: 5));

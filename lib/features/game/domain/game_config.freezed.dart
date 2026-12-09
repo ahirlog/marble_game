@@ -17,8 +17,9 @@ T _$identity<T>(T value) => value;
 mixin _$GameConfig {
 
  GameMode get mode; AiDifficulty get difficulty;/// Side controlled by the human in [GameMode.vsCpu]. Player one moves first.
- Player get humanPlayer;/// Turn length in seconds, `null` for no timer.
- int? get turnSeconds; TimeoutBehavior get timeoutBehavior;
+ Player get humanPlayer;/// Turn length in seconds, `0` for no timer. (Not nullable: a JSON
+/// `null` would deserialize back to the default.)
+ int get turnSeconds; TimeoutBehavior get timeoutBehavior;
 /// Create a copy of GameConfig
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -56,7 +57,7 @@ abstract mixin class $GameConfigCopyWith<$Res>  {
   factory $GameConfigCopyWith(GameConfig value, $Res Function(GameConfig) _then) = _$GameConfigCopyWithImpl;
 @useResult
 $Res call({
- GameMode mode, AiDifficulty difficulty, Player humanPlayer, int? turnSeconds, TimeoutBehavior timeoutBehavior
+ GameMode mode, AiDifficulty difficulty, Player humanPlayer, int turnSeconds, TimeoutBehavior timeoutBehavior
 });
 
 
@@ -73,13 +74,13 @@ class _$GameConfigCopyWithImpl<$Res>
 
 /// Create a copy of GameConfig
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? mode = null,Object? difficulty = null,Object? humanPlayer = null,Object? turnSeconds = freezed,Object? timeoutBehavior = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? mode = null,Object? difficulty = null,Object? humanPlayer = null,Object? turnSeconds = null,Object? timeoutBehavior = null,}) {
   return _then(GameConfig(
 mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as GameMode,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
 as AiDifficulty,humanPlayer: null == humanPlayer ? _self.humanPlayer : humanPlayer // ignore: cast_nullable_to_non_nullable
-as Player,turnSeconds: freezed == turnSeconds ? _self.turnSeconds : turnSeconds // ignore: cast_nullable_to_non_nullable
-as int?,timeoutBehavior: null == timeoutBehavior ? _self.timeoutBehavior : timeoutBehavior // ignore: cast_nullable_to_non_nullable
+as Player,turnSeconds: null == turnSeconds ? _self.turnSeconds : turnSeconds // ignore: cast_nullable_to_non_nullable
+as int,timeoutBehavior: null == timeoutBehavior ? _self.timeoutBehavior : timeoutBehavior // ignore: cast_nullable_to_non_nullable
 as TimeoutBehavior,
   ));
 }
@@ -165,7 +166,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( GameMode mode,  AiDifficulty difficulty,  Player humanPlayer,  int? turnSeconds,  TimeoutBehavior timeoutBehavior)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( GameMode mode,  AiDifficulty difficulty,  Player humanPlayer,  int turnSeconds,  TimeoutBehavior timeoutBehavior)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameConfig() when $default != null:
 return $default(_that.mode,_that.difficulty,_that.humanPlayer,_that.turnSeconds,_that.timeoutBehavior);case _:
@@ -186,7 +187,7 @@ return $default(_that.mode,_that.difficulty,_that.humanPlayer,_that.turnSeconds,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( GameMode mode,  AiDifficulty difficulty,  Player humanPlayer,  int? turnSeconds,  TimeoutBehavior timeoutBehavior)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( GameMode mode,  AiDifficulty difficulty,  Player humanPlayer,  int turnSeconds,  TimeoutBehavior timeoutBehavior)  $default,) {final _that = this;
 switch (_that) {
 case _GameConfig():
 return $default(_that.mode,_that.difficulty,_that.humanPlayer,_that.turnSeconds,_that.timeoutBehavior);case _:
@@ -206,7 +207,7 @@ return $default(_that.mode,_that.difficulty,_that.humanPlayer,_that.turnSeconds,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( GameMode mode,  AiDifficulty difficulty,  Player humanPlayer,  int? turnSeconds,  TimeoutBehavior timeoutBehavior)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( GameMode mode,  AiDifficulty difficulty,  Player humanPlayer,  int turnSeconds,  TimeoutBehavior timeoutBehavior)?  $default,) {final _that = this;
 switch (_that) {
 case _GameConfig() when $default != null:
 return $default(_that.mode,_that.difficulty,_that.humanPlayer,_that.turnSeconds,_that.timeoutBehavior);case _:
@@ -228,8 +229,9 @@ class _GameConfig extends GameConfig {
 @override@JsonKey() final  AiDifficulty difficulty;
 /// Side controlled by the human in [GameMode.vsCpu]. Player one moves first.
 @override@JsonKey() final  Player humanPlayer;
-/// Turn length in seconds, `null` for no timer.
-@override@JsonKey() final  int? turnSeconds;
+/// Turn length in seconds, `0` for no timer. (Not nullable: a JSON
+/// `null` would deserialize back to the default.)
+@override@JsonKey() final  int turnSeconds;
 @override@JsonKey() final  TimeoutBehavior timeoutBehavior;
 
 /// Create a copy of GameConfig
@@ -267,7 +269,7 @@ abstract mixin class _$GameConfigCopyWith<$Res> implements $GameConfigCopyWith<$
   factory _$GameConfigCopyWith(_GameConfig value, $Res Function(_GameConfig) _then) = __$GameConfigCopyWithImpl;
 @override @useResult
 $Res call({
- GameMode mode, AiDifficulty difficulty, Player humanPlayer, int? turnSeconds, TimeoutBehavior timeoutBehavior
+ GameMode mode, AiDifficulty difficulty, Player humanPlayer, int turnSeconds, TimeoutBehavior timeoutBehavior
 });
 
 
@@ -284,13 +286,13 @@ class __$GameConfigCopyWithImpl<$Res>
 
 /// Create a copy of GameConfig
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? mode = null,Object? difficulty = null,Object? humanPlayer = null,Object? turnSeconds = freezed,Object? timeoutBehavior = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? mode = null,Object? difficulty = null,Object? humanPlayer = null,Object? turnSeconds = null,Object? timeoutBehavior = null,}) {
   return _then(_GameConfig(
 mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
 as GameMode,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
 as AiDifficulty,humanPlayer: null == humanPlayer ? _self.humanPlayer : humanPlayer // ignore: cast_nullable_to_non_nullable
-as Player,turnSeconds: freezed == turnSeconds ? _self.turnSeconds : turnSeconds // ignore: cast_nullable_to_non_nullable
-as int?,timeoutBehavior: null == timeoutBehavior ? _self.timeoutBehavior : timeoutBehavior // ignore: cast_nullable_to_non_nullable
+as Player,turnSeconds: null == turnSeconds ? _self.turnSeconds : turnSeconds // ignore: cast_nullable_to_non_nullable
+as int,timeoutBehavior: null == timeoutBehavior ? _self.timeoutBehavior : timeoutBehavior // ignore: cast_nullable_to_non_nullable
 as TimeoutBehavior,
   ));
 }

@@ -1,70 +1,108 @@
-# marble_game
+# Marble Game
 
-A new Flutter project.
+A two-player strategy game for Flutter. Place a marble, watch both rings of the board turn counterclockwise, and be the first to own four in a line.
 
-https://github.com/user-attachments/assets/77468aa6-56c6-4741-959a-b8e848584c4d
+Runs on Android, iOS and the web. Play a friend on one device or take on the CPU at three difficulty levels.
 
-## Getting Started
+## Rules
 
-The code is a Two-Player Counterclockwise Marble Game built using Flutter for the UI framework and Dart as the programming language, with the Provider package for state management. The main components of the code are structured as follows:
+The board is 4×4. Player 1 moves first.
 
-Main Application and Setup:
+1. **Place.** On your turn, tap any empty cell.
+2. **Rotate.** After every placement, every marble moves one cell counterclockwise along its ring. The outer ring has 12 cells and the inner ring has 4:
 
-The app is initialized using the main() function, which sets up GameProvider as a global state manager using ChangeNotifierProvider.
-MarbleGameApp serves as the root widget and initializes GameScreen, the main UI for the game.
+   Each arrow shows where the marble on that cell goes next:
 
-Game Logic (GameProvider):
+   ```
+   outer ring              inner ring
+   ↓ ← ← ←                 . . . .
+   ↓ . . ↑                 . ↓ ← .
+   ↓ . . ↑                 . → ↑ .
+   → → → ↑                 . . . .
+   ```
 
-GameProvider manages the game’s state, including the board, player turns, marble movements, timer.
-The board is represented by a 4x4 grid (List<List<String?>>), where each cell can hold either "P1" for Player 1, "P2" for Player 2, or null if empty.
+3. **Check.** Lines are checked *after* the rotation:
+   - Only you have four in a row, column or diagonal: you win.
+   - Only your opponent has one (the spin completed it): **they** win.
+   - Both players have one: draw.
+   - The board is full and nobody has a line: draw.
+4. **Timer.** Each turn is timed (5–20 s, or off). When time runs out you either lose the turn or a random move is played for you, depending on Settings.
 
-Gameplay:
+## Features
 
-Players take turns to place marbles in any empty cell, switching turns after each move.
-After each placement, marbles move counterclockwise within the grid using _moveMarblesCounterclockwise() function.
-The game checks for a win after each move by checking all rows, columns, and diagonals using _checkWinCondition().
-Timer: Each player has 10 seconds per turn. The _startTurnTimer() function handles this countdown and automatically switches turns if the player exceeds their time.
+- **Game modes:** local two-player, or vs CPU on Easy, Medium or Hard.
+- **Animations:** marbles drop in, every marble slides along its ring on each rotation, a countdown ring around the active player, a glowing winning line, and confetti.
+- **During a game:** undo, a move history, pause (automatic when the app goes to the background), and autosave with Continue from the home screen.
+- **Settings:** theme, marble colours, timer length, what happens on timeout, sound, vibration, reduced motion.
+- **Statistics:** results per mode and difficulty, streaks, fastest win.
+- **Accessibility:** screen-reader labels on every cell, spoken turn and result announcements, and the reduce-motion setting.
 
-User Interface (GameScreen):
+## Architecture
 
-The UI consists of a grid-based layout representing the board, where players can tap on cells to place marbles.
-The AppBar has a reset button to restart the game, while the board dynamically updates to reflect marble positions, whose turn it is, and the timer countdown.
+The code is organized by feature, then by layer. The domain layer is pure Dart, so the rules and the AI can be tested without Flutter.
 
-Libraries and Frameworks Used
+```
+lib/
+  main.dart, app.dart           bootstrap, MaterialApp.router, themes, l10n
+  core/
+    constants/  router/  theme/  services/  utils/  widgets/
+  features/
+    game/
+      domain/        Board, rotation, win detection, GameEngine, models
+      domain/ai/     RandomAi, HeuristicAi, MinimaxAi (negamax + alpha-beta)
+      data/          SavedGameRepository
+      application/   GameController (Riverpod Notifier), GameState, timings
+      presentation/  GameScreen, BoardCanvas, painters, sheets, overlays
+    home/  settings/  stats/  tutorial/
+  l10n/app_en.arb               every user-facing string
+```
 
-Flutter: A UI framework to build the interactive components and structure of the game.
-Provider: A package for state management, making it easier to manage the game state and update the UI accordingly.
+Key decisions:
 
-Guide: How to Play the Game
+- **State management:** Riverpod 3 `Notifier`s holding immutable `freezed` state.
+- **`GameController`:**
+  - **Turn phases:** it runs each turn through `placing → rotating → next turn`, waiting for the animation durations from `gameTimingsProvider`.
+  - **Timer:** the turn timer is a deadline plus a single `Timer`, so the board never rebuilds every second.
+  - **Cancelling stale work:** an epoch counter discards async work left over after an undo, a restart or leaving the screen.
+- **Rotation animation:** every marble has a stable id. `BoardCanvas` keys an `AnimatedPositioned` by that id, so when the board changes to its rotated version, each marble slides to its new cell.
+- **AI:** works on a compact integer board and runs through `compute()` on a background isolate. On the web, `compute()` runs on the main thread instead.
+- **Side effects:** sound, haptics and storage sit behind small interfaces (`GameEffects`, `KeyValueStore`, `AiRunner`) that tests replace with fakes.
+- **Material library:** the UI uses `package:material_ui`, the standalone Material library that go_router and animations now depend on.
 
-Game Objective
+## Getting started
 
-The goal is to align four of your marbles consecutively, either horizontally, vertically, or diagonally.
+```sh
+flutter pub get
+flutter run                     # or: flutter run -d chrome
+```
 
-Rules
+Requires Flutter 3.47 / Dart 3.13 or newer.
 
-Turn-Based Placement:
+### Development
 
-Two players take turns, starting with Player 1.
-On your turn, tap on an empty cell in the 4x4 grid to place your marble.
+```sh
+dart run build_runner build     # regenerate *.freezed.dart / *.g.dart
+flutter gen-l10n                # regenerate lib/l10n/generated
+dart format lib test
+flutter analyze
+flutter test
+```
 
-Counterclockwise Movement:
+Generated files are committed so the app builds right after a clone.
 
-After placing a marble, all marbles (including your opponent’s) shift one cell counterclockwise around the outer edges of the grid.
+### Assets
 
-Winning Condition:
+| Asset | Source | Regenerate |
+|---|---|---|
+| `assets/audio/*.wav` | Synthesized, license-free | `python3 tool/generate_sfx.py` |
+| `assets/branding/*.png` | App icon and splash logo | `python3 tool/generate_icon.py` (needs Pillow), then `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create` |
+| `assets/fonts/` | Fredoka and Nunito, SIL Open Font License | n/a |
 
-The first player to align four of their marbles in a row (horizontally, vertically, or diagonally) wins the game.
+## Testing
 
-If a winning condition is met, the game ends and displays the winner.
+The 82 tests cover:
 
-Turn Timer:
-
-Each player has 10 seconds per turn. If time runs out, the turn automatically switches to the other player.
-
-Controls
-
-Tap an empty cell on the grid to place your marble.
-Reset Button (top right): Resets the game to the initial state.
-
-With these rules and UI interactions, players can engage in a strategic two-player game where quick moves and counterclockwise shifts add a layer of complexity!
+- **Domain:** the counterclockwise mapping for every cell, every win line, an opponent win caused by the rotation, both kinds of draw, and JSON round trips.
+- **AI:** the search board matches the real engine over random playouts; Medium takes a win when one exists; Hard beats Easy.
+- **Controller:** run in fake time. Turn phases, timeouts, pause and resume, CPU replies, undo, autosave, stats, and restarting mid-animation.
+- **Widgets:** navigation, placing a marble, rejected taps, undo, the result sheet and rematch, pause, a game against the CPU, settings that persist, and the stats screen.

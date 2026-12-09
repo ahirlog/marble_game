@@ -24,7 +24,7 @@ class SettingsController extends Notifier<AppSettings> {
   void setMarbleSkin(MarbleSkin skin) =>
       _update((s) => s.copyWith(marbleSkin: skin));
 
-  void setTurnSeconds(int? seconds) =>
+  void setTurnSeconds(int seconds) =>
       _update((s) => s.copyWith(turnSeconds: seconds));
 
   void setTimeoutBehavior(TimeoutBehavior behavior) =>

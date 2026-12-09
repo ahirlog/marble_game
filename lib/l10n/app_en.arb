@@ -1,4 +1,221 @@
 {
   "@@locale": "en",
-  "appTitle": "Marble Game"
+  "appTitle": "Marble Game",
+  "homeTagline": "Place. Rotate. Align four.",
+  "homeContinue": "Continue",
+  "homeContinueSubtitle": "Resume your unfinished game",
+  "homePlayFriend": "Play vs Friend",
+  "homePlayFriendSubtitle": "Two players, one device",
+  "homePlayCpu": "Play vs CPU",
+  "homePlayCpuSubtitle": "Challenge the computer",
+  "homeHowToPlay": "How to play",
+  "homeStats": "Stats",
+  "homeSettings": "Settings",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "difficultyEasyHint": "Plays at random",
+  "difficultyMediumHint": "Thinks a move ahead",
+  "difficultyHardHint": "Searches deep. Good luck.",
+  "cpuSheetTitle": "Play vs CPU",
+  "cpuSheetDifficulty": "Difficulty",
+  "cpuSheetOrder": "Who goes first?",
+  "cpuSheetYouFirst": "You",
+  "cpuSheetCpuFirst": "CPU",
+  "startGame": "Start game",
+  "playerNumber": "Player {number}",
+  "@playerNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "you": "You",
+  "cpu": "CPU",
+  "turnOf": "{name}'s turn",
+  "@turnOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yourTurn": "Your turn",
+  "cpuThinking": "Thinking…",
+  "paused": "Paused",
+  "resume": "Resume",
+  "restart": "Restart",
+  "quitToHome": "Quit to home",
+  "undo": "Undo",
+  "moves": "Moves",
+  "pause": "Pause",
+  "winsTitle": "{name} wins!",
+  "@winsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youWin": "You win!",
+  "cpuWins": "CPU wins",
+  "drawTitle": "It's a draw",
+  "drawBoardFull": "The board is full and nobody lined up four.",
+  "drawBothAligned": "The rotation lined up both players at once.",
+  "winSubtitle": "Four in a line after {turns, plural, =1{1 turn} other{{turns} turns}}.",
+  "@winSubtitle": {
+    "placeholders": {
+      "turns": {
+        "type": "int"
+      }
+    }
+  },
+  "rematch": "Rematch",
+  "home": "Home",
+  "historyEmpty": "No moves yet",
+  "historyPlaced": "Placed on {cell}",
+  "@historyPlaced": {
+    "placeholders": {
+      "cell": {
+        "type": "String"
+      }
+    }
+  },
+  "historyAuto": "Auto move (time ran out)",
+  "historySkipped": "Ran out of time",
+  "turnLabel": "Turn {turn}",
+  "@turnLabel": {
+    "placeholders": {
+      "turn": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveGameTitle": "Leave game?",
+  "leaveGameBody": "Your game is saved. You can continue it later from the home screen.",
+  "leave": "Leave",
+  "stay": "Stay",
+  "cellEmpty": "Row {row}, column {col}, empty",
+  "@cellEmpty": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "col": {
+        "type": "int"
+      }
+    }
+  },
+  "cellOwned": "Row {row}, column {col}, {name}'s marble",
+  "@cellOwned": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "col": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cellHint": "Place marble",
+  "secondsLeft": "{seconds} seconds left",
+  "@secondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsMarbles": "Marble colors",
+  "skinOcean": "Ocean",
+  "skinClassic": "Classic",
+  "skinNeon": "Neon",
+  "settingsGameplay": "Gameplay",
+  "settingsTurnTimer": "Turn timer",
+  "timerOff": "Off",
+  "timerSeconds": "{seconds}s",
+  "@timerSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTimeout": "When time runs out",
+  "timeoutSkip": "Skip turn",
+  "timeoutRandom": "Random move",
+  "settingsFeedback": "Feedback",
+  "settingsSound": "Sound effects",
+  "settingsHaptics": "Vibration",
+  "settingsReduceMotion": "Reduce motion",
+  "settingsReduceMotionHint": "Shorter, simpler animations",
+  "settingsData": "Data",
+  "settingsResetStats": "Reset statistics",
+  "resetStatsTitle": "Reset statistics?",
+  "resetStatsBody": "This permanently deletes every recorded game.",
+  "cancel": "Cancel",
+  "reset": "Reset",
+  "statsResetDone": "Statistics reset",
+  "settingsAbout": "About",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLicenses": "Open source licenses",
+  "statsTitle": "Statistics",
+  "statsVsFriend": "vs Friend",
+  "statsVsCpu": "vs CPU",
+  "statsGames": "Games",
+  "statsWins": "Wins",
+  "statsLosses": "Losses",
+  "statsDraws": "Draws",
+  "statsWinRate": "Win rate",
+  "statsStreak": "Streak",
+  "statsBestStreak": "Best streak",
+  "statsFastestWin": "Fastest win",
+  "statsTurns": "{turns, plural, =1{1 turn} other{{turns} turns}}",
+  "@statsTurns": {
+    "placeholders": {
+      "turns": {
+        "type": "int"
+      }
+    }
+  },
+  "statsNoGames": "No games yet. Go play!",
+  "statsTotal": "{count, plural, =0{No games played} =1{1 game played} other{{count} games played}}",
+  "@statsTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tutorialTitle": "How to play",
+  "tutorial1Title": "Place a marble",
+  "tutorial1Body": "On your turn, tap any empty cell to drop one of your marbles.",
+  "tutorial2Title": "Everything rotates",
+  "tutorial2Body": "After every move, the outer ring and the inner ring both shift one step counterclockwise.",
+  "tutorial3Title": "Line up four",
+  "tutorial3Body": "Own a full row, column or diagonal after the rotation to win. Careful: the spin can finish your opponent's line too!",
+  "tutorial4Title": "Draws",
+  "tutorial4Body": "If both players line up at the same time, or the board fills up, the game is a draw.",
+  "tutorial5Title": "Beat the clock",
+  "tutorial5Body": "Every turn is timed. Run out and you lose the turn, or a random move is played for you. Change it in Settings.",
+  "next": "Next",
+  "back": "Back",
+  "letsPlay": "Let's play"
 }
