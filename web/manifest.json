@@ -1,11 +1,11 @@
 {
-    "name": "marble_game",
-    "short_name": "marble_game",
+    "name": "Marble Game",
+    "short_name": "Marbles",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#1B1F3B",
+    "theme_color": "#1B1F3B",
+    "description": "Place marbles, watch the rings rotate, align four to win.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
